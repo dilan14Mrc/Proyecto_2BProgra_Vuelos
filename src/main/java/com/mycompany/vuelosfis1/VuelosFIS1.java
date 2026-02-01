@@ -1,24 +1,22 @@
-
 package com.mycompany.vuelosfis1;
+
 import vista.frmLogin;
-import vista.frmVuelos;
-import javax.swing.*;
 
 public class VuelosFIS1 {
     public static void main(String[] args) {
-        // Hacer que la aplicación se vea bien
-
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        System.out.println("=== INICIANDO SISTEMA DE VUELOS FIS ===");
         
-        // Crear y mostrar ventana
-        SwingUtilities.invokeLater(() -> {
-            frmVuelos ventana = new frmVuelos();
-            ventana.setVisible(true);
-            ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // Crear y mostrar el formulario de login
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                frmLogin login = new frmLogin();
+                login.setVisible(true);
+                System.out.println("Formulario de login abierto");
+                
+                // Puedes probar acceder a los componentes (opcional)
+                // login.getTxtUsuario().setText("admin"); // Esto necesitaría getters
+            }
         });
     }
 }
