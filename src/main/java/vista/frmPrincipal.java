@@ -1,22 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package vista;
 
-/**
- *
- * @author Dilan
- */
-public class frmPrincipal extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frmPrincipal.class.getName());
+import javax.swing.*;
+import java.awt.*;
 
-    /**
-     * Creates new form frmPrincipal
-     */
+public class frmPrincipal extends javax.swing.JFrame {
+
+    private String usuarioActual;
+    
     public frmPrincipal() {
         initComponents();
+        setLocationRelativeTo(null); // Centrar ventana
+        setTitle("Menú Principal - Vuelos FIS");
+    }
+    
+    public void setUsuarioActual(String usuario) {
+        this.usuarioActual = usuario;
+        lblUsuario.setText("Usuario: " + usuario);
     }
 
     /**
@@ -28,47 +27,177 @@ public class frmPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        panelPrincipal = new javax.swing.JPanel();
+        lblTitulo = new javax.swing.JLabel();
+        btnVuelos = new javax.swing.JButton();
+        btnReservas = new javax.swing.JButton();
+        btnPagos = new javax.swing.JButton();
+        btnReportes = new javax.swing.JButton();
+        btnCerrarSesion = new javax.swing.JButton();
+        lblUsuario = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        panelPrincipal.setBackground(new java.awt.Color(255, 255, 255));
+        panelPrincipal.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitulo.setText("SISTEMA DE GESTIÓN DE VUELOS FIS");
+        panelPrincipal.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 10, -1, -1));
+
+        btnVuelos.setBackground(new java.awt.Color(24, 84, 144));
+        btnVuelos.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnVuelos.setForeground(new java.awt.Color(255, 255, 255));
+        btnVuelos.setText("GESTIONAR VUELOS");
+        btnVuelos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVuelosActionPerformed(evt);
+            }
+        });
+        panelPrincipal.add(btnVuelos, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 130, 250, 60));
+
+        btnReservas.setBackground(new java.awt.Color(46, 125, 50));
+        btnReservas.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnReservas.setForeground(new java.awt.Color(255, 255, 255));
+        btnReservas.setText(" GESTIONAR RESERVAS");
+        btnReservas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnReservasActionPerformed(evt);
+            }
+        });
+        panelPrincipal.add(btnReservas, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 130, 250, 60));
+
+        btnPagos.setBackground(new java.awt.Color(245, 124, 0));
+        btnPagos.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnPagos.setForeground(new java.awt.Color(255, 255, 255));
+        btnPagos.setText("REGISTRAR PAGOS");
+        btnPagos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPagosActionPerformed(evt);
+            }
+        });
+        panelPrincipal.add(btnPagos, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 220, 250, 60));
+
+        btnReportes.setBackground(new java.awt.Color(103, 58, 183));
+        btnReportes.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnReportes.setForeground(new java.awt.Color(255, 255, 255));
+        btnReportes.setText("GENERAR REPORTES");
+        btnReportes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnReportesActionPerformed(evt);
+            }
+        });
+        panelPrincipal.add(btnReportes, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 220, 250, 60));
+
+        btnCerrarSesion.setBackground(new java.awt.Color(100, 100, 100));
+        btnCerrarSesion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnCerrarSesion.setForeground(new java.awt.Color(255, 255, 255));
+        btnCerrarSesion.setText("Cerrar Sesión");
+        btnCerrarSesion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCerrarSesionActionPerformed(evt);
+            }
+        });
+        panelPrincipal.add(btnCerrarSesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 430, -1, -1));
+        panelPrincipal.add(lblUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 40, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(panelPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(panelPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnVuelosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVuelosActionPerformed
+         // Abrir formulario de vuelos
+        frmVuelosCliente ventanaVuelos = new frmVuelosCliente();
+        ventanaVuelos.setVisible(true);
+        this.dispose(); // Cerrar menú principal
+    }//GEN-LAST:event_btnVuelosActionPerformed
+
+    private void btnReservasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReservasActionPerformed
+        // Abrir formulario de reservas
+        frmReservas ventanaReservas = new frmReservas();
+        ventanaReservas.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnReservasActionPerformed
+
+    private void btnPagosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagosActionPerformed
+        // Abrir formulario de pagos
+        frmPago ventanaPagos = new frmPago();
+        ventanaPagos.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnPagosActionPerformed
+
+    private void btnReportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportesActionPerformed
+        JOptionPane.showMessageDialog(this,
+            "Módulo de Reportes\n\n" +
+            "Funcionalidades disponibles:\n" +
+            "• Reporte de Vuelos\n" +
+            "• Reporte de Reservas\n" +
+            "• Reporte de Pagos\n\n" +
+            "(En desarrollo)",
+            "Información",
+            JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btnReportesActionPerformed
+
+    private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
+        int respuesta = JOptionPane.showConfirmDialog(this,
+            "¿Está seguro que desea cerrar la sesión?",
+            "Confirmar Cierre de Sesión",
+            JOptionPane.YES_NO_OPTION);
+        
+        if (respuesta == JOptionPane.YES_OPTION) {
+            // Volver al login
+            frmLogin login = new frmLogin();
+            login.setVisible(true);
+            this.dispose(); // Cerrar menú principal
+        }
+    }//GEN-LAST:event_btnCerrarSesionActionPerformed
+
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
+    /* Set the Nimbus look and feel */
+    //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+    /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+     * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+     */
+    try {
+        for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+            if ("Nimbus".equals(info.getName())) {
+                javax.swing.UIManager.setLookAndFeel(info.getClassName()); // <- AQUÍ ESTÁ LA CORRECCIÓN
+                break;
             }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new frmPrincipal().setVisible(true));
+    } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | javax.swing.UnsupportedLookAndFeelException ex) {
+        java.util.logging.Logger.getLogger(frmPrincipal.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
     }
+    //</editor-fold>
+
+    /* Create and display the form */
+    java.awt.EventQueue.invokeLater(() -> {
+        new frmPrincipal().setVisible(true);
+    });
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCerrarSesion;
+    private javax.swing.JButton btnPagos;
+    private javax.swing.JButton btnReportes;
+    private javax.swing.JButton btnReservas;
+    private javax.swing.JButton btnVuelos;
+    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JLabel lblUsuario;
+    private javax.swing.JPanel panelPrincipal;
     // End of variables declaration//GEN-END:variables
 }

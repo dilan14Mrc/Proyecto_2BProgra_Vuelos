@@ -14,8 +14,7 @@ public class VuelosFIS1 {
                 login.setVisible(true);
                 System.out.println("Formulario de login abierto");
                 
-                // Puedes probar acceder a los componentes (opcional)
-                // login.getTxtUsuario().setText("admin"); // Esto necesitaría getters
+               
             }
         });
     }

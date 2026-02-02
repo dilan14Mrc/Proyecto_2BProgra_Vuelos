@@ -1,18 +1,13 @@
 package controlador;
 
 import modelo.*;
-import vista.frmVuelos;
-import javax.swing.*;
 import java.util.*;
 
 public class ControladorVuelos {
-    private frmVuelos vista;
     private List<Vuelo> vuelos;
     
-    public ControladorVuelos(frmVuelos vista) {
-        this.vista = vista;
+    public ControladorVuelos() {
         this.vuelos = cargarVuelos();
-        mostrarVuelos();
     }
     
     private List<Vuelo> cargarVuelos() {
@@ -21,56 +16,47 @@ public class ControladorVuelos {
         
         for (String[] fila : datos) {
             if (fila.length >= 8) {
-                Vuelo vuelo = new Vuelo(
-                    fila[0], fila[1], fila[2], fila[3], fila[4],
-                    Double.parseDouble(fila[5]),
-                    Integer.parseInt(fila[6]),
-                    fila[7]
-                );
-                listaVuelos.add(vuelo);
+                try {
+                    Vuelo vuelo = new Vuelo(
+                        fila[0].trim(),          // codigo
+                        fila[1].trim(),          // origen
+                        fila[2].trim(),          // destino
+                        fila[3].trim(),          // fecha_salida
+                        fila[4].trim(),          // fecha_llegada
+                        Double.parseDouble(fila[5].trim()),  // precio
+                        Integer.parseInt(fila[6].trim()),    // asientos_disponibles
+                        fila[7].trim()           // avion
+                    );
+                    listaVuelos.add(vuelo);
+                } catch (Exception e) {
+                    System.out.println("Error en fila: " + Arrays.toString(fila));
+                }
             }
         }
         
         return listaVuelos;
     }
     
-    private void mostrarVuelos() {
-        // Crear tabla simple
-        String[] columnas = {"Código", "Origen", "Destino", "Salida", "Llegada", "Precio", "Asientos"};
-        Object[][] datos = new Object[vuelos.size()][7];
-        
-        for (int i = 0; i < vuelos.size(); i++) {
-            Vuelo v = vuelos.get(i);
-            datos[i][0] = v.getCodigo();
-            datos[i][1] = v.getOrigen();
-            datos[i][2] = v.getDestino();
-            datos[i][5] = "$" + v.getPrecio();
-            datos[i][6] = v.getAsientos();
-        }
-        
-        vista.mostrarTabla(datos, columnas);
+    public List<Vuelo> obtenerTodosLosVuelos() {
+        return new ArrayList<>(vuelos);
     }
     
-    public void buscarVuelos(String origen, String destino) {
+    public List<Vuelo> buscarVuelos(String origen, String destino, String fecha) {
         List<Vuelo> resultados = new ArrayList<>();
         
         for (Vuelo v : vuelos) {
-            boolean coincideOrigen = origen.isEmpty() || v.getOrigen().equalsIgnoreCase(origen);
-            boolean coincideDestino = destino.isEmpty() || v.getDestino().equalsIgnoreCase(destino);
+            boolean coincideOrigen = origen.isEmpty() || 
+                v.getOrigen().toLowerCase().contains(origen.toLowerCase());
+            boolean coincideDestino = destino.isEmpty() || 
+                v.getDestino().toLowerCase().contains(destino.toLowerCase());
+            boolean coincideFecha = fecha.isEmpty() || 
+                v.getFechaSalida().contains(fecha);
             
-            if (coincideOrigen && coincideDestino) {
+            if (coincideOrigen && coincideDestino && coincideFecha) {
                 resultados.add(v);
             }
         }
         
-        mostrarResultados(resultados);
-    }
-    
-    private void mostrarResultados(List<Vuelo> resultados) {
-        if (resultados.isEmpty()) {
-            JOptionPane.showMessageDialog(vista, "No se encontraron vuelos", "Búsqueda", JOptionPane.INFORMATION_MESSAGE);
-        } else {
-            JOptionPane.showMessageDialog(vista, "Encontrados: " + resultados.size() + " vuelos", "Resultados", JOptionPane.INFORMATION_MESSAGE);
-        }
+        return resultados;
     }
 }

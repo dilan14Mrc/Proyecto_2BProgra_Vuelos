@@ -240,78 +240,64 @@ public class frmLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
-        // TODO add your handling code here:
+        int respuesta = JOptionPane.showConfirmDialog(
+        this, 
+        "¿Está seguro que desea salir de la aplicación?", 
+        "Confirmar Salida", 
+        JOptionPane.YES_NO_OPTION
+    );
+    
+    if (respuesta == JOptionPane.YES_OPTION) {
+        System.exit(0); // Cierra toda la aplicación
+    }
+
     }//GEN-LAST:event_btnSalirActionPerformed
 
     private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
-        // Obtener valores de los campos
-        String usuario = txtUsuario.getText().trim();
+     String usuario = txtUsuario.getText().trim();
         String password = new String(txtPassword.getPassword());
         
-        // Validar campos vacíos
-        if (usuario.isEmpty() || usuario.equals("Ingrese su nombre de usuario")) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Por favor, ingrese su nombre de usuario",
-                "Campo vacío",
-                JOptionPane.WARNING_MESSAGE
-            );
+        // Validar
+        if (usuario.isEmpty()) {
+            JOptionPane.showMessageDialog(this, 
+                "Por favor, ingrese su nombre de usuario", 
+                "Campo vacío", 
+                JOptionPane.WARNING_MESSAGE);
             txtUsuario.requestFocus();
             return;
         }
         
-        if (password.isEmpty() || password.equals("jPasswordField1")) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Por favor, ingrese su contraseña",
-                "Campo vacío",
-                JOptionPane.WARNING_MESSAGE
-            );
+        if (password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, 
+                "Por favor, ingrese su contraseña", 
+                "Campo vacío", 
+                JOptionPane.WARNING_MESSAGE);
             txtPassword.requestFocus();
             return;
         }
         
-        // Aquí va la lógica de autenticación
-        // Por ahora, solo mostraremos un mensaje de éxito
-        // En una aplicación real, aquí verificarías contra una base de datos
-        
-        // Credenciales de ejemplo (para demostración)
-        if (usuario.equals("admin") && password.equals("admin123")) {
-            JOptionPane.showMessageDialog(
-                this,
-                "¡Inicio de sesión exitoso!\nBienvenido, " + usuario,
-                "Acceso concedido",
-                JOptionPane.INFORMATION_MESSAGE
-            );
+        // Verificar credenciales
+        if ((usuario.equals("admin") && password.equals("admin123")) || 
+            (usuario.equals("user") && password.equals("user123"))) {
             
-            // Aquí deberías abrir el formulario principal de la aplicación
-            // Ejemplo:
-            // frmPrincipal principal = new frmPrincipal();
-            // principal.setVisible(true);
-            // this.dispose(); // Cerrar la ventana de login
+            JOptionPane.showMessageDialog(this, 
+                "¡Inicio de sesión exitoso!\nBienvenido, " + usuario, 
+                "Acceso concedido", 
+                JOptionPane.INFORMATION_MESSAGE);
             
-        } else if (usuario.equals("user") && password.equals("user123")) {
-            JOptionPane.showMessageDialog(
-                this,
-                "¡Inicio de sesión exitoso!\nBienvenido, " + usuario,
-                "Acceso concedido",
-                JOptionPane.INFORMATION_MESSAGE
-            );
+            // Abrir menú principal
+            frmPrincipal principal = new frmPrincipal();
+            principal.setVisible(true);
+            this.dispose(); // Cerrar login
             
-            // Abrir formulario principal para usuario normal
         } else {
-            JOptionPane.showMessageDialog(
-                this,
-                "Usuario o contraseña incorrectos\nPor favor, intente nuevamente",
-                "Error de autenticación",
-                JOptionPane.ERROR_MESSAGE
-            );
-            
-            // Limpiar campos
+            JOptionPane.showMessageDialog(this, 
+                "Usuario o contraseña incorrectos\nPor favor, intente nuevamente", 
+                "Error de autenticación", 
+                JOptionPane.ERROR_MESSAGE);
             txtPassword.setText("");
             txtUsuario.requestFocus();
-        }
-                                          
+        }                     
     }//GEN-LAST:event_btnIngresarActionPerformed
 
     /**
